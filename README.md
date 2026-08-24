@@ -2,14 +2,27 @@
 这里主要开源了模型训练的代码文件、debug模式文件、可直接使用的模型成品
 
 说一下各个代码文件主要负责的内容：
+
 collect_person_model_dataset.py 是负责收集数据集的
+
 main_final.py 是多个目标点一次性识别，但是因为后期会偶尔遇见精度不够的问题，所以就被弃用了
+
 main_old.py 是单个目标点识别
+
 model_debug _person和model_debug_number 顾名思义，就是检查训练出来的模型是不是有问题的
+
 auto_click_region.py 此文件是为了辅助上面的两个debug文件而写的，作用就是：懒得自己手点鼠标
+
 model_train_person和model_train_number文件里面就有训练模型的文件和模型结果，因为是用GPU训练的，所以速度会很快，也建议不要使用CPU训练，不然电脑会卡死且发热严重
 
 深度学习这一块知识，推荐大家去看看李沐的课，李沐也有开源深度学习的代码，这里部分的代码也是直接引用了李沐开源的代码。
+
 然后说一下训练大致的流程：
-我主要是通过使用PyTorch定义自定义CNN网络，利用GPU和混合精度的float16进行模型训练，再通过AdamW优化，因为前期总是出现识别错误，各种人物模型到处串台，所以引入了交叉熵损失，并额外加入类别区分度的margin_loss，接着就很大程度上减少了相似数字或者人物类别的误判、大幅度提高了远距离、低分辨率的稳定性，也同时给之后输出int8量化模型铺路。由GPU训练结果之后，就将PyTorch权重复制到等价的TensorFlow网络，最后使用TFLiteConverter转换成int8_TFLite模型，部署到OpenMV上。
+
+我主要是通过使用PyTorch定义自定义CNN网络，利用GPU和混合精度的float16进行模型训练，再通过AdamW优化，因为前期总是出现识别错误，各种人物模型到处串台，所以引入了交叉熵损失，并额外加入
+
+类别区分度的margin_loss，接着就很大程度上减少了相似数字或者人物类别的误判、大幅度提高了远距离、低分辨率的稳定性，也同时给之后输出int8量化模型铺路。由GPU训练结果之后，就将PyTorch权
+
+重复制到等价的TensorFlow网络，最后使用TFLiteConverter转换成int8_TFLite模型，部署到OpenMV上。
+
 具体的环境要求，可以通过代码进行更改。
