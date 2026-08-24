@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+
+# 训练数据集体积较大，不随源码仓库提交。
+training_a_neural_network/数字模型数据集/
+training_a_neural_network/卡通人物模型数据集/
