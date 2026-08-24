@@ -19,10 +19,6 @@ model_train_person和model_train_number文件里面就有训练模型的文件�
 
 然后说一下训练大致的流程：
 
-我主要是通过使用PyTorch定义自定义CNN网络，利用GPU和混合精度的float16进行模型训练，再通过AdamW优化，因为前期总是出现识别错误，各种人物模型到处串台，所以引入了交叉熵损失，并额外加入
-
-类别区分度的margin_loss，接着就很大程度上减少了相似数字或者人物类别的误判、大幅度提高了远距离、低分辨率的稳定性，也同时给之后输出int8量化模型铺路。由GPU训练结果之后，就将PyTorch权
-
-重复制到等价的TensorFlow网络，最后使用TFLiteConverter转换成int8_TFLite模型，部署到OpenMV上。
+我主要是通过使用PyTorch定义自定义CNN网络，利用GPU和混合精度的float16进行模型训练，再通过AdamW优化，因为前期总是出现识别错误，各种人物模型到处串台，所以引入了交叉熵损失，并额外加入类别区分度的margin_loss，接着就很大程度上减少了相似数字或者人物类别的误判、大幅度提高了远距离、低分辨率的稳定性，也同时给之后输出int8量化模型铺路。由GPU训练结果之后，就将PyTorch权重复制到等价的TensorFlow网络，最后使用TFLiteConverter转换成int8_TFLite模型，部署到OpenMV上。
 
 具体的环境要求，可以通过代码进行更改。
