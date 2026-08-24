@@ -5,7 +5,7 @@
 
 collect_person_model_dataset.py 是负责收集数据集的
 
-main_final.py 是多个目标点一次性识别，但是因为后期会偶尔遇见精度不够的问题，所以就被弃用了
+main_final.py 是多个目标点一次性识别，但是因为后期会偶尔遇见精度不够而导致识别出错的问题，所以就被弃用了
 
 main_old.py 是单个目标点识别
 
