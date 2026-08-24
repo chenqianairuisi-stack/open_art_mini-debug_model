@@ -1,0 +1,2 @@
+# open_art_mini-debug_model
+这里主要开源了模型训练的代码文件、debug模式文件、可直接使用的模型成品以及数据集
